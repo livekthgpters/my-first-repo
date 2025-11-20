@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultima-Style Dungeon Crawler</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Title Screen -->
+        <div id="title-screen" class="screen active">
+            <h1>DUNGEON CRAWLER</h1>
+            <p class="subtitle">An Ultima-Style Adventure</p>
+            <div class="menu">
+                <button id="new-game-btn" class="menu-btn">New Game</button>
+                <button id="controls-btn" class="menu-btn">Controls</button>
+            </div>
+            <div id="controls-info" class="hidden">
+                <h2>Controls</h2>
+                <ul>
+                    <li>Arrow Keys or WASD - Move</li>
+                    <li>Space - Pick up item</li>
+                    <li>I - Toggle inventory</li>
+                    <li>ESC - Menu</li>
+                </ul>
+                <button id="back-btn" class="menu-btn">Back</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <!-- Status Bar -->
+            <div id="status-bar">
+                <div class="status-left">
+                    <span id="hp-display">HP: <span class="hp-bar">██████████</span> <span id="hp-text">100/100</span></span>
+                    <span id="level-display">LV: <span id="level-text">1</span></span>
+                    <span id="xp-display">XP: <span id="xp-text">0/100</span></span>
+                </div>
+                <div class="status-right">
+                    <span id="atk-display">ATK: <span id="atk-text">10</span></span>
+                    <span id="def-display">DEF: <span id="def-text">5</span></span>
+                    <span id="gold-display">GOLD: <span id="gold-text">0</span></span>
+                </div>
+            </div>
+
+            <!-- Game Canvas/Grid -->
+            <div id="game-viewport">
+                <div id="dungeon-grid"></div>
+            </div>
+
+            <!-- Message Log -->
+            <div id="message-log">
+                <div class="log-title">Messages:</div>
+                <div id="messages"></div>
+            </div>
+
+            <!-- Inventory Panel -->
+            <div id="inventory-panel" class="hidden">
+                <h3>Inventory</h3>
+                <div id="inventory-items"></div>
+                <button id="close-inventory-btn">Close (I)</button>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen">
+            <h1 id="gameover-title">GAME OVER</h1>
+            <p id="gameover-stats"></p>
+            <button id="restart-btn" class="menu-btn">Play Again</button>
+        </div>
+
+        <!-- Victory Screen -->
+        <div id="victory-screen" class="screen">
+            <h1>VICTORY!</h1>
+            <p id="victory-stats"></p>
+            <button id="victory-restart-btn" class="menu-btn">Play Again</button>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/player.js"></script>
+    <script src="js/monster.js"></script>
+    <script src="js/item.js"></script>
+    <script src="js/dungeon.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
